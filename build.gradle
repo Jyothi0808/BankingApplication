@@ -1,0 +1,38 @@
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '3.3.4' // ✅ stable version
+	id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.practice.notification'
+version = '0.0.1-SNAPSHOT'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(17)
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+	//model mapper
+	implementation 'org.modelmapper:modelmapper:3.2.0'
+    //validation
+	implementation 'org.springframework.boot:spring-boot-starter-validation'
+	// MySQL Driver
+	runtimeOnly 'mysql:mysql-connector-java:8.0.33'
+
+	compileOnly 'org.projectlombok:lombok'
+	annotationProcessor 'org.projectlombok:lombok'
+
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+}
